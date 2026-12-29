@@ -1,0 +1,39 @@
+=========================================================
+  YAPEVOZ NEGOCIOS - COMO OBTENER TU ARCHIVO .APK GRATIS
+=========================================================
+
+Tienes 2 formas gratuitas de generar el archivo .APK instalable:
+
+---------------------------------------------------------
+OPCIÓN 1: SIN INSTALAR NADA (En la nube con GitHub - 2 min)
+---------------------------------------------------------
+1. Crea una cuenta gratuita en https://github.com
+2. Crea un nuevo repositorio (puede ser Privado) llamado "yapevoz-negocios".
+3. Descomprime este ZIP y sube TODOS los archivos (incluyendo la carpeta .github) al repositorio.
+4. En GitHub, entra a la pestaña "Actions" arriba.
+5. Verás el flujo "Compilar APK YapeVoz Negocios" ejecutándose automáticamente.
+6. Cuando termine (en ~2 minutos), haz clic en la ejecución y descarga el archivo "YapeVozNegocios-APK".
+7. Pasa el archivo app-debug.apk a tu celular y al de tu cajero e instálalo.
+
+---------------------------------------------------------
+OPCIÓN 2: EN TU COMPUTADORA CON ANDROID STUDIO
+---------------------------------------------------------
+1. Instala Android Studio (gratis).
+2. Abre esta carpeta descomprimida en Android Studio.
+3. Espera a que sincronice Gradle.
+4. Ve al menú superior: Build > Build Bundle(s) / APK(s) > Build APK(s).
+5. Al terminar, aparecerá el enlace "locate" con tu archivo app-debug.apk listo.
+
+---------------------------------------------------------
+COMO USAR LA APP YA INSTALADA EN LOS DOS CELULARES
+---------------------------------------------------------
+1. Pon el MISMO "Código Secreto de tu Negocio" en ambos celulares y guarda.
+2. En el celular del DUEÑO (donde llegan tus Yapes):
+   - Toca "DUEÑO (Mi Yape)"
+   - Toca "Activar Lectura Automática de Yape" y activa el interruptor para YapeVoz Negocios.
+   - Listo: ya NO necesitas MacroDroid. Cada vez que llegue un Yape real, lo reenviará solo.
+3. En el celular del CAJERO:
+   - Toca "CAJERO (Alarma)"
+   - Carga la foto de tu QR si deseas mostrarla en pantalla.
+   - Toca "ACTIVAR ALARMA".
+   - Listo: la app hablará en voz alta anunciando cada Yape confirmado, incluso con la pantalla apagada.
