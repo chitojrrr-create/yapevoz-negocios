@@ -59,7 +59,16 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Checalo" />
 
-        <!-- Modo Dueño: Lee automáticamente las notificaciones de Yape -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <service
             android:name=".YapeNotificationListener"
             android:exported="true"
@@ -70,13 +79,11 @@
             </intent-filter>
         </service>
 
-        <!-- Modo Cajero: Escucha en segundo plano, notifica y anuncia por voz -->
         <service
             android:name=".CashierVoiceService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- Reinicio automático del servicio del cajero al prender el celular -->
         <receiver
             android:name=".BootReceiver"
             android:exported="true">

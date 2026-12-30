@@ -1,12 +1,12 @@
 <resources>
-    <style name="Theme.Checalo" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.Checalo" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/checalo_cyan</item>
         <item name="colorOnPrimary">@color/checalo_slate_deep</item>
         <item name="colorSecondary">@color/checalo_slate</item>
         <item name="colorOnSecondary">@color/white</item>
         <item name="colorSurface">@color/surface_card</item>
         <item name="android:statusBarColor">@color/checalo_slate_deep</item>
-        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:navigationBarColor">@color/surface_nav</item>
         <item name="android:windowBackground">@color/bg_screen</item>
     </style>
 
@@ -15,11 +15,9 @@
     </style>
 
     <style name="ChecaloNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/checalo_cyan_soft</item>
+        <item name="android:color">@color/nav_indicator</item>
     </style>
 
-    <!-- Jerarquía tipográfica Chécalo (compatible sin descargar fuentes externas;
-         para usar Nunito/Inter TTF exactas, colócalas en res/font/ y referencia aquí) -->
     <style name="Text.Checalo.Title" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textStyle">bold</item>

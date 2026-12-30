@@ -1,5 +1,5 @@
 <resources>
-    <!-- Paleta Principal Oficial Chécalo (60-30-10) -->
+    <!-- Paleta Oficial Chécalo (Modo Claro) -->
     <color name="checalo_cyan">#00CDFF</color>
     <color name="checalo_cyan_dark">#008AB3</color>
     <color name="checalo_cyan_soft">#E0F7FF</color>
@@ -10,12 +10,38 @@
     <color name="checalo_amber_dark">#B45309</color>
     <color name="checalo_amber_soft">#FEF3C7</color>
 
-    <!-- 60% Fondos Claros y Neutros -->
+    <!-- Plin accent -->
+    <color name="plin_teal">#00BFA5</color>
+    <color name="plin_teal_dark">#00796B</color>
+    <color name="plin_teal_soft">#E0F2F1</color>
+
+    <!-- Superficies adaptables -->
     <color name="bg_screen">#F4F6F8</color>
     <color name="surface_card">#FFFFFF</color>
+    <color name="surface_subtle">#F8FAFC</color>
+    <color name="surface_input">#F4F6F8</color>
+    <color name="surface_nav">#FFFFFF</color>
+    <color name="input_stroke">#CBD5E1</color>
     <color name="text_primary">#1E293B</color>
     <color name="text_secondary">#64748B</color>
     <color name="divider_soft">#E2E8F0</color>
+    <color name="chip_selected_bg">#1E293B</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+    <color name="nav_active">#1E293B</color>
+    <color name="nav_inactive">#64748B</color>
+    <color name="nav_indicator">#E0F7FF</color>
+    <color name="summary_card_bg">#E0F7FF</color>
+    <color name="summary_card_title">#1E293B</color>
+    <color name="summary_card_sub">#334155</color>
+    <color name="code_badge_bg">#E0F7FF</color>
+    <color name="code_badge_text">#1E293B</color>
+    <color name="btn_secondary_bg">#1E293B</color>
+    <color name="btn_secondary_text">#FFFFFF</color>
+    <color name="btn_tonal_bg">#E0F7FF</color>
+    <color name="btn_tonal_text">#1E293B</color>
+    <color name="chart_grid">#E2E8F0</color>
+    <color name="chart_label">#64748B</color>
+    <color name="row_highlight">#E0F7FF</color>
     <color name="white">#FFFFFF</color>
 
     <!-- Estados semánticos -->

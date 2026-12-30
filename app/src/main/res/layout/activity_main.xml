@@ -64,17 +64,31 @@
                     android:background="@drawable/bg_pill_dark_translucent"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingLeft="10dp"
-                    android:paddingTop="5dp"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="4dp"
                     android:paddingRight="10dp"
-                    android:paddingBottom="5dp">
+                    android:paddingBottom="4dp">
 
-                    <View
-                        android:id="@+id/vHeaderDot"
-                        android:layout_width="7dp"
-                        android:layout_height="7dp"
-                        android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_dot_amber" />
+                    <FrameLayout
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="4dp">
+
+                        <View
+                            android:id="@+id/vHeaderPulse"
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_gravity="center"
+                            android:alpha="0"
+                            android:background="@drawable/bg_pulse_ring" />
+
+                        <View
+                            android:id="@+id/vHeaderDot"
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_dot_amber" />
+                    </FrameLayout>
 
                     <TextView
                         android:id="@+id/tvHeaderBadge"
@@ -88,7 +102,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Barra distintiva de 3 colores del manual Chécalo -->
+        <!-- Barra tricolor del manual Chécalo -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="3dp"
@@ -158,9 +172,39 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Canal: yapevoz-..."
+                                android:text="Canal: checalo-..."
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
+
+                            <!-- Indicador de ondas de voz en vivo -->
+                            <LinearLayout
+                                android:id="@+id/layoutVoiceWave"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:background="@drawable/bg_pill_cyan"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingLeft="12dp"
+                                android:paddingTop="6dp"
+                                android:paddingRight="12dp"
+                                android:paddingBottom="6dp"
+                                android:visibility="gone">
+
+                                <com.yapevoz.negocios.VoiceWaveView
+                                    android:id="@+id/liveVoiceWave"
+                                    android:layout_width="34dp"
+                                    android:layout_height="18dp"
+                                    android:layout_marginEnd="8dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Chécalo está anunciando un pago..."
+                                    android:textColor="@color/checalo_cyan_dark"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -186,9 +230,9 @@
                                     android:layout_height="48dp"
                                     android:layout_marginStart="6dp"
                                     android:layout_weight="1"
-                                    android:backgroundTint="@color/checalo_slate"
+                                    android:backgroundTint="@color/btn_secondary_bg"
                                     android:text="DETENER"
-                                    android:textColor="@color/white"
+                                    android:textColor="@color/btn_secondary_text"
                                     android:textSize="12sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -200,7 +244,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:text="Probar timbre y voz (María S/ 25)"
-                                android:textColor="@color/checalo_slate"
+                                android:textColor="@color/text_primary"
                                 app:strokeColor="@color/divider_soft" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -245,9 +289,10 @@
                                         android:background="@drawable/bg_dot_amber" />
 
                                     <TextView
+                                        android:id="@+id/tvLastWalletBadge"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="ÚLTIMO YAPE REAL"
+                                        android:text="ÚLTIMO PAGO REAL"
                                         android:textColor="@color/checalo_cyan_dark"
                                         android:textSize="11sp"
                                         android:textStyle="bold" />
@@ -324,7 +369,7 @@
                                         android:layout_marginTop="2dp"
                                         android:fontFeatureSettings="tnum"
                                         android:text="---"
-                                        android:textColor="@color/checalo_slate"
+                                        android:textColor="@color/code_badge_text"
                                         android:textSize="22sp"
                                         android:textStyle="bold" />
                                 </LinearLayout>
@@ -337,8 +382,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="12dp"
                                 android:text="Repetir anuncio por voz"
-                                android:textColor="@color/checalo_slate"
-                                app:backgroundTint="@color/checalo_cyan_soft" />
+                                android:textColor="@color/btn_tonal_text"
+                                app:backgroundTint="@color/btn_tonal_bg" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -379,7 +424,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="S/ 0.00"
-                                    android:textColor="@color/checalo_slate"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="26sp" />
 
                                 <TextView
@@ -388,17 +433,28 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="10dp"
                                     android:layout_marginBottom="3dp"
-                                    android:text="0 Yapes"
+                                    android:text="0 pagos"
                                     android:textColor="@color/checalo_cyan_dark"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
 
                             <TextView
-                                android:id="@+id/tvTodayTotalInfo"
+                                android:id="@+id/tvShiftBreakdown"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
+                                android:fontFeatureSettings="tnum"
+                                android:text="Yape: S/ 0.00 · Plin: S/ 0.00"
+                                android:textColor="@color/checalo_cyan_dark"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvTodayTotalInfo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
                                 android:fontFeatureSettings="tnum"
                                 android:text="Total acumulado hoy: S/ 0.00 (0 pagos)"
                                 android:textColor="@color/text_secondary"
@@ -416,9 +472,9 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginEnd="6dp"
                                     android:layout_weight="1"
-                                    android:backgroundTint="@color/checalo_slate"
+                                    android:backgroundTint="@color/btn_secondary_bg"
                                     android:text="Cierre WhatsApp"
-                                    android:textColor="@color/white"
+                                    android:textColor="@color/btn_secondary_text"
                                     android:textSize="12sp" />
 
                                 <Button
@@ -429,7 +485,7 @@
                                     android:layout_marginStart="6dp"
                                     android:layout_weight="1"
                                     android:text="Nuevo turno"
-                                    android:textColor="@color/checalo_slate"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="12sp"
                                     app:strokeColor="@color/divider_soft" />
                             </LinearLayout>
@@ -438,7 +494,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:text="Nuevo turno reinicia solo el contador actual; todos los Yapes se conservan en Historial."
+                                android:text="Nuevo turno reinicia solo el contador actual; todos los pagos se conservan en Historial."
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -446,7 +502,7 @@
                 </LinearLayout>
             </ScrollView>
 
-            <!-- PESTAÑA 2: HISTORIAL COMPLETO -->
+            <!-- PESTAÑA 2: HISTORIAL COMPLETO + GRÁFICO 7 DÍAS + PLIN -->
             <LinearLayout
                 android:id="@+id/tabHistory"
                 android:layout_width="match_parent"
@@ -455,6 +511,7 @@
                 android:padding="14dp"
                 android:visibility="gone">
 
+                <!-- Filtros de fecha -->
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -464,7 +521,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:paddingBottom="8dp">
+                        android:paddingBottom="6dp">
 
                         <TextView
                             android:id="@+id/chipFilterAll"
@@ -473,11 +530,11 @@
                             android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_chip_selected"
                             android:paddingLeft="14dp"
-                            android:paddingTop="7dp"
+                            android:paddingTop="6dp"
                             android:paddingRight="14dp"
-                            android:paddingBottom="7dp"
+                            android:paddingBottom="6dp"
                             android:text="Todos"
-                            android:textColor="@color/white"
+                            android:textColor="@color/chip_selected_text"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -488,9 +545,9 @@
                             android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_chip_unselected"
                             android:paddingLeft="14dp"
-                            android:paddingTop="7dp"
+                            android:paddingTop="6dp"
                             android:paddingRight="14dp"
-                            android:paddingBottom="7dp"
+                            android:paddingBottom="6dp"
                             android:text="Hoy"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
@@ -503,9 +560,9 @@
                             android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_chip_unselected"
                             android:paddingLeft="14dp"
-                            android:paddingTop="7dp"
+                            android:paddingTop="6dp"
                             android:paddingRight="14dp"
-                            android:paddingBottom="7dp"
+                            android:paddingBottom="6dp"
                             android:text="Ayer"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
@@ -517,9 +574,9 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_chip_unselected"
                             android:paddingLeft="14dp"
-                            android:paddingTop="7dp"
+                            android:paddingTop="6dp"
                             android:paddingRight="14dp"
-                            android:paddingBottom="7dp"
+                            android:paddingBottom="6dp"
                             android:text="Este mes"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
@@ -527,26 +584,154 @@
                     </LinearLayout>
                 </HorizontalScrollView>
 
+                <!-- Filtros de billetera (Todos / Yape / Plin) + Toggle Gráfico -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/chipWalletAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_chip_selected"
+                        android:paddingLeft="11dp"
+                        android:paddingTop="5dp"
+                        android:paddingRight="11dp"
+                        android:paddingBottom="5dp"
+                        android:text="Todas"
+                        android:textColor="@color/chip_selected_text"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/chipWalletYape"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:paddingLeft="11dp"
+                        android:paddingTop="5dp"
+                        android:paddingRight="11dp"
+                        android:paddingBottom="5dp"
+                        android:text="Yape"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/chipWalletPlin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:paddingLeft="11dp"
+                        android:paddingTop="5dp"
+                        android:paddingRight="11dp"
+                        android:paddingBottom="5dp"
+                        android:text="Plin"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/btnToggleChart"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_cyan"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="5dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="5dp"
+                        android:text="Gráfico 7d ▾"
+                        android:textColor="@color/checalo_cyan_dark"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Mini Gráfico de 7 días (plegable) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardWeeklyChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="@color/surface_card"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="@color/divider_soft"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:id="@+id/layoutChartBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="VENTAS ÚLTIMOS 7 DÍAS"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvChartStats"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFeatureSettings="tnum"
+                                android:text="Prom. hoy: S/ 0.00 · Pico: --h"
+                                android:textColor="@color/checalo_cyan_dark"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <com.yapevoz.negocios.WeeklyChartView
+                            android:id="@+id/weeklyChartView"
+                            android:layout_width="match_parent"
+                            android:layout_height="112dp"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <EditText
                     android:id="@+id/etSearchHistory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_input_box"
-                    android:hint="Buscar nombre, monto, fecha (29/12) o código..."
+                    android:hint="Buscar nombre, monto, fecha (29/12), nota o código..."
                     android:inputType="text"
                     android:paddingLeft="12dp"
                     android:paddingTop="10dp"
                     android:paddingRight="12dp"
                     android:paddingBottom="10dp"
                     android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="13sp" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="10dp"
-                    app:cardBackgroundColor="@color/checalo_cyan_soft"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="@color/summary_card_bg"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/checalo_cyan"
@@ -572,15 +757,15 @@
                                 android:layout_height="wrap_content"
                                 android:fontFeatureSettings="tnum"
                                 android:text="Total: S/ 0.00"
-                                android:textColor="@color/checalo_slate"
+                                android:textColor="@color/summary_card_title"
                                 android:textSize="17sp" />
 
                             <TextView
                                 android:id="@+id/tvHistorySummaryCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0 Yapes válidos en este filtro"
-                                android:textColor="@color/checalo_slate_light"
+                                android:text="0 pagos válidos en este filtro"
+                                android:textColor="@color/summary_card_sub"
                                 android:textSize="12sp" />
                         </LinearLayout>
 
@@ -588,11 +773,11 @@
                             android:id="@+id/btnShareHistory"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:backgroundTint="@color/checalo_slate"
+                            android:backgroundTint="@color/btn_secondary_bg"
                             android:paddingLeft="12dp"
                             android:paddingRight="12dp"
                             android:text="WhatsApp"
-                            android:textColor="@color/white"
+                            android:textColor="@color/btn_secondary_text"
                             android:textSize="11sp" />
 
                         <Button
@@ -603,10 +788,10 @@
                             android:layout_marginStart="6dp"
                             android:paddingLeft="10dp"
                             android:paddingRight="10dp"
-                            android:text="CSV"
-                            android:textColor="@color/checalo_slate"
+                            android:text=".CSV"
+                            android:textColor="@color/summary_card_title"
                             android:textSize="11sp"
-                            app:strokeColor="@color/checalo_slate_light" />
+                            app:strokeColor="@color/summary_card_sub" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -614,7 +799,7 @@
                     android:id="@+id/tvHistoryEmpty"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
+                    android:layout_marginTop="24dp"
                     android:gravity="center"
                     android:text="@string/history_empty_msg"
                     android:textColor="@color/text_secondary"
@@ -677,6 +862,7 @@
                                 android:inputType="textCapWords"
                                 android:padding="12dp"
                                 android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
                                 android:textSize="15sp" />
 
                             <Button
@@ -686,8 +872,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:text="Guardar nombre"
-                                android:textColor="@color/checalo_slate"
-                                app:backgroundTint="@color/checalo_cyan_soft" />
+                                android:textColor="@color/btn_tonal_text"
+                                app:backgroundTint="@color/btn_tonal_bg" />
 
                             <ImageView
                                 android:id="@+id/ivQrPreview"
@@ -708,7 +894,7 @@
                                 android:background="@drawable/bg_input_box"
                                 android:gravity="center"
                                 android:padding="16dp"
-                                android:text="Carga la imagen de tu QR de Yape para mostrarlo al cliente en pantalla completa."
+                                android:text="Carga la imagen de tu QR de Yape o Plin para mostrarlo al cliente en pantalla completa."
                                 android:textColor="@color/text_secondary"
                                 android:textSize="14sp" />
 
@@ -717,9 +903,9 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="14dp"
-                                android:backgroundTint="@color/checalo_slate"
+                                android:backgroundTint="@color/btn_secondary_bg"
                                 android:text="Cargar imagen de mi QR"
-                                android:textColor="@color/white" />
+                                android:textColor="@color/btn_secondary_text" />
 
                             <Button
                                 android:id="@+id/btnOpenQrFullscreen"
@@ -785,10 +971,10 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginEnd="6dp"
                                     android:layout_weight="1"
-                                    android:backgroundTint="@color/checalo_slate"
-                                    android:text="DUEÑO (Mi Yape)"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
+                                    android:backgroundTint="@color/btn_secondary_bg"
+                                    android:text="DUEÑO (Mi Yape/Plin)"
+                                    android:textColor="@color/btn_secondary_text"
+                                    android:textSize="11sp" />
 
                                 <Button
                                     android:id="@+id/btnSwitchCashier"
@@ -799,9 +985,67 @@
                                     android:backgroundTint="@color/checalo_cyan"
                                     android:text="CAJERO (Alarma)"
                                     android:textColor="@color/checalo_slate_deep"
-                                    android:textSize="12sp"
+                                    android:textSize="11sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Tema Claro / Oscuro Oficial -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardBackgroundColor="@color/surface_card"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="1dp"
+                        app:strokeColor="@color/divider_soft"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                style="@style/Text.Checalo.Title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Apariencia · Modo Oscuro Pizarra"
+                                android:textSize="16sp" />
+
+                            <RadioGroup
+                                android:id="@+id/rgThemeMode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal">
+
+                                <RadioButton
+                                    android:id="@+id/rbThemeSystem"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Auto"
+                                    android:textColor="@color/text_primary" />
+
+                                <RadioButton
+                                    android:id="@+id/rbThemeLight"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Claro"
+                                    android:textColor="@color/text_primary" />
+
+                                <RadioButton
+                                    android:id="@+id/rbThemeDark"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Oscuro"
+                                    android:textColor="@color/text_primary" />
+                            </RadioGroup>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -847,6 +1091,7 @@
                                 android:inputType="textNoSuggestions"
                                 android:padding="12dp"
                                 android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
                                 android:textSize="14sp" />
 
                             <EditText
@@ -859,6 +1104,7 @@
                                 android:inputType="textPassword"
                                 android:padding="12dp"
                                 android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
                                 android:textSize="14sp" />
 
                             <LinearLayout
@@ -886,8 +1132,8 @@
                                     android:layout_marginStart="6dp"
                                     android:layout_weight="1"
                                     android:text="Compartir enlace"
-                                    android:textColor="@color/checalo_slate"
-                                    app:backgroundTint="@color/checalo_cyan_soft" />
+                                    android:textColor="@color/btn_tonal_text"
+                                    app:backgroundTint="@color/btn_tonal_bg" />
                             </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -958,21 +1204,24 @@
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:text="0.85x" />
+                                    android:text="0.85x"
+                                    android:textColor="@color/text_primary" />
 
                                 <RadioButton
                                     android:id="@+id/rbRateNormal"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:text="1.0x" />
+                                    android:text="1.0x"
+                                    android:textColor="@color/text_primary" />
 
                                 <RadioButton
                                     android:id="@+id/rbRateFast"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:text="1.15x" />
+                                    android:text="1.15x"
+                                    android:textColor="@color/text_primary" />
                             </RadioGroup>
 
                             <TextView
@@ -987,7 +1236,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Etiquetas: {nombre}, {monto}, {codigo}"
+                                android:text="Etiquetas: {app}, {nombre}, {monto}, {codigo}"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
 
@@ -1017,7 +1266,7 @@
                                     android:layout_marginEnd="4dp"
                                     android:layout_weight="1"
                                     android:text="Clásica"
-                                    android:textColor="@color/checalo_slate"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="11sp"
                                     app:strokeColor="@color/divider_soft" />
 
@@ -1030,7 +1279,7 @@
                                     android:layout_marginEnd="4dp"
                                     android:layout_weight="1"
                                     android:text="Corta"
-                                    android:textColor="@color/checalo_slate"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="11sp"
                                     app:strokeColor="@color/divider_soft" />
 
@@ -1052,9 +1301,9 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="10dp"
-                                android:backgroundTint="@color/checalo_slate"
+                                android:backgroundTint="@color/btn_secondary_bg"
                                 android:text="Guardar y probar voz"
-                                android:textColor="@color/white" />
+                                android:textColor="@color/btn_secondary_text" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -1089,8 +1338,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:text="Abrir ajustes de batería de la app"
-                                android:textColor="@color/checalo_slate"
-                                app:backgroundTint="@color/checalo_cyan_soft" />
+                                android:textColor="@color/btn_tonal_text"
+                                app:backgroundTint="@color/btn_tonal_bg" />
 
                             <Button
                                 android:id="@+id/btnClearAllHistory"
@@ -1123,6 +1372,7 @@
                             android:padding="18dp">
 
                             <ImageView
+                                android:id="@+id/ivSettingsBrandLogo"
                                 android:layout_width="136dp"
                                 android:layout_height="108dp"
                                 android:contentDescription="Logo Chécalo"
@@ -1140,7 +1390,7 @@
                                 android:paddingRight="12dp"
                                 android:paddingBottom="10dp"
                                 android:text="@string/brand_slogan"
-                                android:textColor="@color/checalo_slate"
+                                android:textColor="@color/text_primary"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
@@ -1148,7 +1398,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:text="Versión 2.1.0 · Confirmación automática por voz"
+                                android:text="Versión 2.2.0 · Yape &amp; Plin · Animado"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -1190,7 +1440,7 @@
                                 style="@style/Text.Checalo.Title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Modo DUEÑO · Detector de Yape"
+                                android:text="Modo DUEÑO · Detector Yape &amp; Plin"
                                 android:textSize="17sp" />
 
                             <TextView
@@ -1208,16 +1458,23 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="10dp"
                                 android:backgroundTint="@color/checalo_cyan"
-                                android:text="Activar lectura automática de Yape"
+                                android:text="Activar lectura automática de pagos"
                                 android:textColor="@color/checalo_slate_deep"
                                 android:textStyle="bold" />
+
+                            <CheckBox
+                                android:id="@+id/cbOwnerDetectPlin"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="Detectar también pagos por Plin (Interbank, BBVA, Scotiabank, BanBif)"
+                                android:textColor="@color/text_primary" />
 
                             <CheckBox
                                 android:id="@+id/cbOwnerConfirmNotif"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="Notificarme cada vez que un Yape se envíe al cajero"
+                                android:text="Notificarme cada vez que un pago se envíe al cajero"
                                 android:textColor="@color/text_primary" />
 
                             <TextView
@@ -1245,23 +1502,35 @@
                                     android:id="@+id/btnSimulateYape"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginEnd="6dp"
+                                    android:layout_marginEnd="4dp"
                                     android:layout_weight="1"
-                                    android:backgroundTint="@color/checalo_slate"
-                                    android:text="Enviar prueba"
+                                    android:backgroundTint="@color/btn_secondary_bg"
+                                    android:text="Prueba Yape"
+                                    android:textColor="@color/btn_secondary_text"
+                                    android:textSize="11sp" />
+
+                                <Button
+                                    android:id="@+id/btnSimulatePlin"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:layout_marginEnd="4dp"
+                                    android:layout_weight="1"
+                                    android:backgroundTint="@color/plin_teal_dark"
+                                    android:text="Prueba Plin"
                                     android:textColor="@color/white"
-                                    android:textSize="12sp" />
+                                    android:textSize="11sp" />
 
                                 <Button
                                     android:id="@+id/btnRetryOwnerQueue"
                                     style="@style/Widget.Material3.Button.OutlinedButton"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="6dp"
+                                    android:layout_marginStart="4dp"
                                     android:layout_weight="1"
                                     android:text="Reintentar"
-                                    android:textColor="@color/checalo_slate"
-                                    android:textSize="12sp"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="11sp"
                                     app:strokeColor="@color/divider_soft" />
                             </LinearLayout>
                         </LinearLayout>
@@ -1300,6 +1569,7 @@
                                 android:inputType="textNoSuggestions"
                                 android:padding="12dp"
                                 android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
                                 android:textSize="14sp" />
 
                             <EditText
@@ -1312,6 +1582,7 @@
                                 android:inputType="textPassword"
                                 android:padding="12dp"
                                 android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
                                 android:textSize="14sp" />
 
                             <LinearLayout
@@ -1339,8 +1610,8 @@
                                     android:layout_marginStart="6dp"
                                     android:layout_weight="1"
                                     android:text="Enviar enlace"
-                                    android:textColor="@color/checalo_slate"
-                                    app:backgroundTint="@color/checalo_cyan_soft" />
+                                    android:textColor="@color/btn_tonal_text"
+                                    app:backgroundTint="@color/btn_tonal_bg" />
                             </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -1386,8 +1657,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Abrir ajustes de batería de la app"
-                        android:textColor="@color/checalo_slate"
-                        app:backgroundTint="@color/checalo_cyan_soft" />
+                        android:textColor="@color/btn_tonal_text"
+                        app:backgroundTint="@color/btn_tonal_bg" />
 
                     <Button
                         android:id="@+id/btnOwnerToCashier"
@@ -1397,7 +1668,7 @@
                         android:layout_marginTop="8dp"
                         android:layout_marginBottom="16dp"
                         android:text="Cambiar a Modo CAJERO (ver historial y alarma)"
-                        android:textColor="@color/checalo_slate"
+                        android:textColor="@color/text_primary"
                         app:strokeColor="@color/divider_soft" />
                 </LinearLayout>
             </ScrollView>
@@ -1412,7 +1683,7 @@
             android:id="@+id/bottomNav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/white"
+            android:background="@color/surface_nav"
             app:itemActiveIndicatorStyle="@style/ChecaloNavIndicator"
             app:itemIconTint="@color/bottom_nav_selector"
             app:itemTextColor="@color/bottom_nav_selector"
@@ -1420,7 +1691,7 @@
             app:menu="@menu/bottom_nav_menu" />
     </LinearLayout>
 
-    <!-- OVERLAY DE CONFIRMACIÓN CHÉCALO -->
+    <!-- OVERLAY ANIMADO DE CONFIRMACIÓN CHÉCALO -->
     <LinearLayout
         android:id="@+id/overlayPayment"
         android:layout_width="match_parent"
@@ -1434,19 +1705,18 @@
         android:padding="28dp"
         android:visibility="gone">
 
-        <ImageView
-            android:layout_width="116dp"
-            android:layout_height="96dp"
-            android:contentDescription="Chécalo Confirmado"
-            android:scaleType="fitCenter"
-            android:src="@drawable/logo_checalo_iso" />
+        <com.yapevoz.negocios.ChecaloAnimatedCheckView
+            android:id="@+id/animatedCheckView"
+            android:layout_width="138dp"
+            android:layout_height="118dp" />
 
         <TextView
+            android:id="@+id/tvOverlayTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:letterSpacing="0.08"
-            android:text="PAGO CONFIRMADO"
+            android:text="YAPE CONFIRMADO"
             android:textColor="@color/checalo_cyan"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -1501,10 +1771,16 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <com.yapevoz.negocios.VoiceWaveView
+            android:id="@+id/overlayVoiceWave"
+            android:layout_width="96dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="20dp" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:text="@string/brand_slogan"
             android:textColor="#94A3B8"
             android:textSize="13sp" />

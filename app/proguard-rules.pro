@@ -1,1 +1,1 @@
-# Proguard rules for Chécalo v2.1
+# Proguard rules for Chécalo v2.2

@@ -1,6 +1,7 @@
 package com.yapevoz.negocios
 
 import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
 import java.util.UUID
 
 object Prefs {
@@ -8,6 +9,9 @@ object Prefs {
     private const val KEY_CHANNEL = "channel"
     private const val KEY_PIN = "security_pin"
     private const val KEY_MODE = "mode"
+    private const val KEY_THEME_MODE = "theme_mode"
+    private const val KEY_DETECT_PLIN = "detect_plin"
+    private const val KEY_CHART_EXPANDED = "chart_expanded"
     private const val KEY_REPEAT = "repeat_twice"
     private const val KEY_PLAY_CHIME = "play_chime"
     private const val KEY_FIRST_NAME_ONLY = "first_name_only"
@@ -22,7 +26,7 @@ object Prefs {
     private const val KEY_LAST_OWNER_KEY = "last_owner_key"
     private const val KEY_LAST_OWNER_TS = "last_owner_ts"
 
-    const val DEFAULT_TEMPLATE = "Se confirmó el Yape de {nombre} por {monto}"
+    const val DEFAULT_TEMPLATE = "Se confirmó el {app} de {nombre} por {monto}"
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
 
@@ -51,6 +55,26 @@ object Prefs {
     fun setMode(ctx: Context, mode: String) {
         sp(ctx).edit().putString(KEY_MODE, mode).apply()
     }
+
+    fun getThemeMode(ctx: Context): String = sp(ctx).getString(KEY_THEME_MODE, "system") ?: "system"
+    fun setThemeMode(ctx: Context, mode: String) {
+        sp(ctx).edit().putString(KEY_THEME_MODE, mode).apply()
+    }
+
+    fun applySavedTheme(ctx: Context) {
+        val nightMode = when (getThemeMode(ctx)) {
+            "light" -> AppCompatDelegate.MODE_NIGHT_NO
+            "dark" -> AppCompatDelegate.MODE_NIGHT_YES
+            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        }
+        AppCompatDelegate.setDefaultNightMode(nightMode)
+    }
+
+    fun isDetectPlin(ctx: Context): Boolean = sp(ctx).getBoolean(KEY_DETECT_PLIN, true)
+    fun setDetectPlin(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean(KEY_DETECT_PLIN, v).apply() }
+
+    fun isChartExpanded(ctx: Context): Boolean = sp(ctx).getBoolean(KEY_CHART_EXPANDED, true)
+    fun setChartExpanded(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean(KEY_CHART_EXPANDED, v).apply() }
 
     fun isRepeatTwice(ctx: Context): Boolean = sp(ctx).getBoolean(KEY_REPEAT, false)
     fun setRepeatTwice(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean(KEY_REPEAT, v).apply() }

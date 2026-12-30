@@ -10,6 +10,7 @@ object Formatters {
     private val dateTimeFmt = SimpleDateFormat("dd/MM/yyyy · HH:mm", Locale.getDefault())
     private val dateOnlyFmt = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
     private val timeOnlyFmt = SimpleDateFormat("HH:mm", Locale.getDefault())
+    private val fileStampFmt = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US)
 
     fun formatMoney(amountCents: Long): String {
         val sign = if (amountCents < 0) "-" else ""
@@ -17,6 +18,15 @@ object Formatters {
         val soles = abs / 100
         val cents = abs % 100
         return String.format(Locale.US, "%sS/ %d.%02d", sign, soles, cents)
+    }
+
+    fun formatMoneyCompact(amountCents: Long): String {
+        val soles = amountCents / 100.0
+        return when {
+            soles >= 1000.0 -> String.format(Locale.US, "%.1fk", soles / 1000.0)
+            amountCents % 100L == 0L -> "${amountCents / 100L}"
+            else -> String.format(Locale.US, "%.0f", soles)
+        }
     }
 
     fun formatMoneySpoken(amountCents: Long): String {
@@ -34,6 +44,17 @@ object Formatters {
     fun formatDateTime(tsMs: Long): String = dateTimeFmt.format(Date(tsMs))
     fun formatDate(tsMs: Long): String = dateOnlyFmt.format(Date(tsMs))
     fun formatTime(tsMs: Long): String = timeOnlyFmt.format(Date(tsMs))
+    fun formatFileStamp(tsMs: Long): String = fileStampFmt.format(Date(tsMs))
+
+    fun shortDayLabel(dayOfWeek: Int): String = when (dayOfWeek) {
+        Calendar.MONDAY -> "L"
+        Calendar.TUESDAY -> "M"
+        Calendar.WEDNESDAY -> "X"
+        Calendar.THURSDAY -> "J"
+        Calendar.FRIDAY -> "V"
+        Calendar.SATURDAY -> "S"
+        else -> "D"
+    }
 
     fun startOfTodayMs(): Long {
         val cal = Calendar.getInstance()
@@ -48,6 +69,13 @@ object Formatters {
         val cal = Calendar.getInstance()
         cal.timeInMillis = startOfTodayMs()
         cal.add(Calendar.DAY_OF_YEAR, -1)
+        return cal.timeInMillis
+    }
+
+    fun startOfDaysAgoMs(daysAgo: Int): Long {
+        val cal = Calendar.getInstance()
+        cal.timeInMillis = startOfTodayMs()
+        cal.add(Calendar.DAY_OF_YEAR, -daysAgo)
         return cal.timeInMillis
     }
 

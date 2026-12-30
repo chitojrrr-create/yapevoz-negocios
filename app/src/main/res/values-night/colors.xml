@@ -1,0 +1,52 @@
+<resources>
+    <!-- Paleta Oficial Chécalo (Modo Oscuro Pizarra #0F172A / #1E293B) -->
+    <color name="checalo_cyan">#00CDFF</color>
+    <color name="checalo_cyan_dark">#38BDF8</color>
+    <color name="checalo_cyan_soft">#0C3547</color>
+    <color name="checalo_slate">#1E293B</color>
+    <color name="checalo_slate_deep">#0F172A</color>
+    <color name="checalo_slate_light">#CBD5E1</color>
+    <color name="checalo_amber">#F59E0B</color>
+    <color name="checalo_amber_dark">#FBBF24</color>
+    <color name="checalo_amber_soft">#422C08</color>
+
+    <!-- Plin accent dark -->
+    <color name="plin_teal">#2DD4BF</color>
+    <color name="plin_teal_dark">#5EEAD4</color>
+    <color name="plin_teal_soft">#0F3834</color>
+
+    <!-- Superficies oscuras -->
+    <color name="bg_screen">#0F172A</color>
+    <color name="surface_card">#1E293B</color>
+    <color name="surface_subtle">#162032</color>
+    <color name="surface_input">#0F172A</color>
+    <color name="surface_nav">#1E293B</color>
+    <color name="input_stroke">#334155</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="divider_soft">#334155</color>
+    <color name="chip_selected_bg">#00CDFF</color>
+    <color name="chip_selected_text">#0F172A</color>
+    <color name="nav_active">#00CDFF</color>
+    <color name="nav_inactive">#94A3B8</color>
+    <color name="nav_indicator">#0C3547</color>
+    <color name="summary_card_bg">#162A3A</color>
+    <color name="summary_card_title">#F8FAFC</color>
+    <color name="summary_card_sub">#CBD5E1</color>
+    <color name="code_badge_bg">#0C3547</color>
+    <color name="code_badge_text">#F8FAFC</color>
+    <color name="btn_secondary_bg">#334155</color>
+    <color name="btn_secondary_text">#F8FAFC</color>
+    <color name="btn_tonal_bg">#0C3547</color>
+    <color name="btn_tonal_text">#E0F7FF</color>
+    <color name="chart_grid">#334155</color>
+    <color name="chart_label">#94A3B8</color>
+    <color name="row_highlight">#0C3547</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Estados semánticos dark -->
+    <color name="status_success">#34D399</color>
+    <color name="status_success_soft">#0D3B2A</color>
+    <color name="status_danger">#F87171</color>
+    <color name="status_danger_soft">#3F1515</color>
+</resources>

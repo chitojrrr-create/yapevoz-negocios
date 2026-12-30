@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">Chécalo</string>
     <string name="brand_slogan">Cobra tranquilo, nosotros te avisamos.</string>
-    <string name="history_empty_msg">Aún no hay Yapes registrados en este filtro.\nCada pago confirmado se guardará aquí con su fecha, hora y monto.</string>
+    <string name="history_empty_msg">Aún no hay pagos registrados en este filtro.\nCada Yape o Plin confirmado se guardará aquí con su fecha, hora y monto.</string>
 </resources>

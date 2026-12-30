@@ -40,6 +40,8 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
 
         const val ACTION_PAYMENT_RECEIVED = "com.yapevoz.negocios.PAYMENT_RECEIVED"
         const val ACTION_STATUS_CHANGED = "com.yapevoz.negocios.STATUS_CHANGED"
+        const val ACTION_SPEECH_STATE = "com.yapevoz.negocios.SPEECH_STATE"
+        const val EXTRA_IS_SPEAKING = "extra_is_speaking"
 
         const val ACTION_STOP_SERVICE = "com.yapevoz.negocios.STOP_SERVICE"
         const val ACTION_REPEAT_PAYMENT = "com.yapevoz.negocios.REPEAT_PAYMENT"
@@ -56,6 +58,9 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
 
         @Volatile
         var connectionState = STATE_OFF
+
+        @Volatile
+        var isSpeakingNow = false
     }
 
     private var tts: TextToSpeech? = null
@@ -98,12 +103,18 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
                     .build()
             )
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(utteranceId: String?) {}
+                override fun onStart(utteranceId: String?) {
+                    notifySpeechState(true)
+                }
                 override fun onDone(utteranceId: String?) {
-                    if (utteranceId == "checalo_end") abandonFocus()
+                    if (utteranceId == "checalo_end") {
+                        notifySpeechState(false)
+                        abandonFocus()
+                    }
                 }
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) {
+                    notifySpeechState(false)
                     abandonFocus()
                 }
             })
@@ -113,6 +124,15 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
                 speakPhrase(it)
             }
         }
+    }
+
+    private fun notifySpeechState(speaking: Boolean) {
+        isSpeakingNow = speaking
+        sendBroadcast(
+            Intent(ACTION_SPEECH_STATE)
+                .setPackage(packageName)
+                .putExtra(EXTRA_IS_SPEAKING, speaking)
+        )
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -127,14 +147,14 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
                 val db = PaymentDatabase.getInstance(this)
                 val rec = if (id > 0L) db.getPaymentById(id) else db.getLastActivePayment()
                 if (rec != null) {
-                    val phrase = YapeParser.buildSpeechPhrase(this, rec.senderName, rec.amountCents, rec.securityCode)
+                    val phrase = YapeParser.buildSpeechPhrase(this, rec.senderName, rec.amountCents, rec.securityCode, rec.source)
                     announce(phrase, vibrate = false)
                 }
                 if (!running.get()) startListeningIfNeeded()
                 return START_STICKY
             }
             ACTION_TEST_ANNOUNCE -> {
-                val phrase = YapeParser.buildSpeechPhrase(this, "María Pérez", 2500L, "482")
+                val phrase = YapeParser.buildSpeechPhrase(this, "María Pérez", 2500L, "482", "YAPE")
                 announce(phrase, vibrate = true)
                 if (!running.get()) startListeningIfNeeded()
                 return START_STICKY
@@ -213,6 +233,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
             if (rawOuterMessage.isEmpty()) return
 
             var textToParse = rawOuterMessage
+            var sourceHint: String? = null
             var isTest = false
             val requiredPin = Prefs.getSecurityPin(this)
             var parsedEnvelope = false
@@ -224,6 +245,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
                     if (appTag == "checalo" || appTag == "yapevoz") {
                         parsedEnvelope = true
                         textToParse = inner.optString("text", "")
+                        sourceHint = inner.optString("source", "").ifBlank { null }
                         val ts = inner.optLong("ts", 0L)
                         val sig = inner.optString("sig", "")
                         isTest = inner.optBoolean("test", false)
@@ -241,7 +263,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
                 return
             }
 
-            val parsed = YapeParser.parse(textToParse) ?: return
+            val parsed = YapeParser.parse(textToParse, sourceHint) ?: return
             val dedupKey = YapeParser.buildDedupKey(parsed)
             val db = PaymentDatabase.getInstance(this)
             if (!isTest && db.isDuplicatePayment(dedupKey, 30_000L)) return
@@ -249,6 +271,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
             val now = System.currentTimeMillis()
             val rowId = db.insertPayment(
                 dedupKey = dedupKey,
+                source = parsed.source,
                 senderName = parsed.senderName,
                 amountCents = parsed.amountCents,
                 securityCode = parsed.securityCode,
@@ -257,8 +280,8 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
                 isTest = isTest
             )
 
-            val phrase = YapeParser.buildSpeechPhrase(this, parsed.senderName, parsed.amountCents, parsed.securityCode)
-            showPaymentAlertNotification(rowId, parsed.senderName, parsed.amountCents, parsed.securityCode, now)
+            val phrase = YapeParser.buildSpeechPhrase(this, parsed.senderName, parsed.amountCents, parsed.securityCode, parsed.source)
+            showPaymentAlertNotification(rowId, parsed.source, parsed.senderName, parsed.amountCents, parsed.securityCode, now)
             refreshStatusNotification()
             announce(phrase, vibrate = true)
 
@@ -272,6 +295,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
 
     private fun announce(text: String, vibrate: Boolean) {
         acquireShortWakeLock()
+        notifySpeechState(true)
         if (vibrate) {
             try {
                 val vib = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
@@ -408,7 +432,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
             STATE_RECONNECTING -> "Reconectando..."
             else -> "Conectando..."
         }
-        val content = "$stateLabel · Hoy: ${summary.count} Yapes (${Formatters.formatMoney(summary.totalCents)})"
+        val content = "$stateLabel · Hoy: ${summary.count} pagos (${Formatters.formatMoney(summary.totalCents)})"
 
         val openIntent = Intent(this, MainActivity::class.java)
         val openPi = PendingIntent.getActivity(
@@ -433,16 +457,18 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
 
     private fun showPaymentAlertNotification(
         rowId: Long,
+        source: String,
         senderName: String,
         amountCents: Long,
         code: String?,
         timestampMs: Long
     ) {
         try {
+            val walletLabel = if (source == "PLIN") "Plin" else "Yape"
             val money = Formatters.formatMoney(amountCents)
             val dateTime = Formatters.formatDateTime(timestampMs)
             val codePart = if (!code.isNullOrBlank()) " · Cód. $code" else ""
-            val body = "$senderName$codePart\n$dateTime"
+            val body = "$walletLabel de $senderName$codePart\n$dateTime"
 
             val viewIntent = Intent(this, MainActivity::class.java).apply {
                 putExtra("open_tab", "history")
@@ -464,7 +490,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
             val notif = NotificationCompat.Builder(this, ALERT_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_checalo)
                 .setColor(ContextCompat.getColor(this, R.color.checalo_cyan))
-                .setContentTitle("Chécalo · Pago confirmado · $money")
+                .setContentTitle("Chécalo · $walletLabel confirmado · $money")
                 .setContentText("$senderName$codePart · ${Formatters.formatTime(timestampMs)}")
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -506,6 +532,7 @@ class CashierVoiceService : Service(), TextToSpeech.OnInitListener {
         running.set(false)
         isRunning = false
         connectionState = STATE_OFF
+        notifySpeechState(false)
         workerThread?.interrupt()
         mainHandler.removeCallbacksAndMessages(null)
         mediaPlayer?.release()

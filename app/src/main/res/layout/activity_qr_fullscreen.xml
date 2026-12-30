@@ -81,7 +81,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
-            android:text="Escanea para yapear"
+            android:text="Escanea para yapear o plinear"
             android:textColor="@color/checalo_cyan"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -101,7 +101,7 @@
                 android:id="@+id/ivQrFullscreen"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:contentDescription="QR de Yape en pantalla completa"
+                android:contentDescription="QR en pantalla completa"
                 android:scaleType="fitCenter" />
         </LinearLayout>
 
@@ -147,10 +147,11 @@
             android:src="@drawable/logo_checalo_iso" />
 
         <TextView
+            android:id="@+id/tvOverlayQrWallet"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="PAGO CONFIRMADO"
+            android:text="YAPE CONFIRMADO"
             android:textColor="@color/checalo_cyan"
             android:textSize="12sp"
             android:textStyle="bold" />

@@ -1,0 +1,40 @@
+=========================================================
+  CHÉCALO v2.2 - "Cobra tranquilo, nosotros te avisamos."
+=========================================================
+
+Novedades de v2.2:
+1. PACK DE ANIMACIONES NATIVAS:
+   - Visto celeste (#00CDFF) dibujado progresivamente + rebote del punto ámbar (#F59E0B)
+     en la pantalla de Pago Confirmado.
+   - Ondas de sonido animadas (VoiceWaveView) en tiempo real mientras la app habla.
+   - Pulso tipo radar en el estado "En línea" de la cabecera (y parpadeo suave al reconectar).
+   - Contador que rueda suavemente en Caja del turno + pop de escala en el monto nuevo.
+   - Banner animado (desliza desde arriba) en Mi QR, transición suave entre pestañas,
+     fila resaltada al llegar un pago y micro-vibración táctil (haptics).
+
+2. SOPORTE PARA PLIN + YAPE:
+   - El celular Dueño detecta Yape y notificaciones de Plin (Interbank, BBVA, Scotiabank,
+     BanBif, Caja Arequipa, Agora), con interruptor activable en el panel de Dueño.
+   - Botón "Prueba Plin" junto a "Prueba Yape".
+   - Etiquetas YAPE / PLIN en cada fila del Historial, filtros por billetera (Todas / Yape / Plin),
+     desglose separado en Caja y en el cierre por WhatsApp, y frase de voz adaptable con {app}.
+
+3. GRÁFICO DE VENTAS 7 DÍAS:
+   - Gráfico de barras nativo (Canvas) en la pestaña Historial con los últimos 7 días,
+     barra de hoy destacada en Ámbar Dorado, ticket promedio de hoy y hora pico.
+
+4. MODO OSCURO OFICIAL PIZARRA:
+   - Selector Auto / Claro / Oscuro en Ajustes usando tu paleta oficial (#0F172A / #1E293B),
+     con cambio automático del logo claro/oscuro en la tarjeta de marca.
+
+5. CONTROL EN MOSTRADOR + EXPORTACIÓN REAL:
+   - Botón "Entregar / ✓ Entregado" en 1 toque en cada fila del Historial + notas rápidas
+     por pago (ej. "2 menús", "mesa 4").
+   - Botón .CSV genera y adjunta un archivo .csv real listo para Excel/Sheets (con tildes UTF-8).
+
+Cómo actualizar en GitHub (compila tu APK en ~1-2 min):
+1. Descomprime Checalo_v2.2_Android_APK.zip.
+2. En tu repositorio de GitHub (yapevoz-negocios), ve a "<> Code" > "Add file" > "Upload files".
+3. Arrastra TODO el contenido suelto (app, gradle, build.gradle.kts,
+   settings.gradle.kts, gradle.properties y LEEME_CHECALO_V2_2.txt).
+4. Pulsa "Commit changes", entra a "Actions" y descarga el nuevo app-debug.apk.

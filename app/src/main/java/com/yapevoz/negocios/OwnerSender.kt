@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -27,7 +28,13 @@ object OwnerSender {
     private val executor = Executors.newSingleThreadExecutor()
     private val flushing = AtomicBoolean(false)
 
-    fun enqueueAndSend(ctx: Context, rawMessage: String, summary: String, isTest: Boolean = false) {
+    fun enqueueAndSend(
+        ctx: Context,
+        rawMessage: String,
+        summary: String,
+        source: String = "YAPE",
+        isTest: Boolean = false
+    ) {
         val appCtx = ctx.applicationContext
         val channel = Prefs.getChannel(appCtx)
         val pin = Prefs.getSecurityPin(appCtx)
@@ -37,6 +44,7 @@ object OwnerSender {
         val payload = JSONObject().apply {
             put("app", "checalo")
             put("v", 2)
+            put("source", source.uppercase())
             put("text", rawMessage)
             put("ts", ts)
             put("sig", sig)
@@ -103,7 +111,7 @@ object OwnerSender {
             val req = Request.Builder()
                 .url("https://ntfy.sh/$channel")
                 .post(body)
-                .header("Title", "Checalo - Yape Confirmado")
+                .header("Title", "Checalo - Pago Confirmado")
                 .build()
             client.newCall(req).execute().use { resp ->
                 resp.isSuccessful
@@ -133,7 +141,7 @@ object OwnerSender {
             val nm = ctx.getSystemService(NotificationManager::class.java)
             val notif = NotificationCompat.Builder(ctx, CH_OWNER_ID)
                 .setSmallIcon(R.drawable.ic_stat_checalo)
-                .setColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.checalo_cyan))
+                .setColor(ContextCompat.getColor(ctx, R.color.checalo_cyan))
                 .setContentTitle(title)
                 .setContentText(text)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))
