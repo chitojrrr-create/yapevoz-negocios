@@ -1,1 +1,1 @@
-# Proguard rules for YapeVoz Negocios
+# Proguard rules for Chécalo v2.1

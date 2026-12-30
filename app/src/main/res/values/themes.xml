@@ -1,8 +1,36 @@
 <resources>
-    <style name="Theme.YapeVozNegocios" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">#742284</item>
-        <item name="colorPrimaryVariant">#531460</item>
-        <item name="colorSecondary">#00C4A7</item>
-        <item name="android:statusBarColor">#531460</item>
+    <style name="Theme.Checalo" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/checalo_cyan</item>
+        <item name="colorOnPrimary">@color/checalo_slate_deep</item>
+        <item name="colorSecondary">@color/checalo_slate</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="android:statusBarColor">@color/checalo_slate_deep</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowBackground">@color/bg_screen</item>
+    </style>
+
+    <style name="Theme.Checalo.Launch" parent="Theme.Checalo">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+    </style>
+
+    <style name="ChecaloNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/checalo_cyan_soft</item>
+    </style>
+
+    <!-- Jerarquía tipográfica Chécalo (compatible sin descargar fuentes externas;
+         para usar Nunito/Inter TTF exactas, colócalas en res/font/ y referencia aquí) -->
+    <style name="Text.Checalo.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="Text.Checalo.Money" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:letterSpacing">-0.02</item>
     </style>
 </resources>

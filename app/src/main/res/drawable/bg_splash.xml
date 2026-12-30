@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/checalo_slate" />
+    <item
+        android:width="112dp"
+        android:height="92dp"
+        android:drawable="@drawable/logo_checalo_iso"
+        android:gravity="center" />
+</layer-list>

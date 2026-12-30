@@ -1,0 +1,26 @@
+<resources>
+    <!-- Paleta Principal Oficial Chécalo (60-30-10) -->
+    <color name="checalo_cyan">#00CDFF</color>
+    <color name="checalo_cyan_dark">#008AB3</color>
+    <color name="checalo_cyan_soft">#E0F7FF</color>
+    <color name="checalo_slate">#1E293B</color>
+    <color name="checalo_slate_deep">#0F172A</color>
+    <color name="checalo_slate_light">#334155</color>
+    <color name="checalo_amber">#F59E0B</color>
+    <color name="checalo_amber_dark">#B45309</color>
+    <color name="checalo_amber_soft">#FEF3C7</color>
+
+    <!-- 60% Fondos Claros y Neutros -->
+    <color name="bg_screen">#F4F6F8</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="divider_soft">#E2E8F0</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Estados semánticos -->
+    <color name="status_success">#059669</color>
+    <color name="status_success_soft">#DCFCE7</color>
+    <color name="status_danger">#DC2626</color>
+    <color name="status_danger_soft">#FEE2E2</color>
+</resources>

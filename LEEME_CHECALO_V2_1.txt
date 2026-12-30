@@ -1,0 +1,40 @@
+=========================================================
+  CHÉCALO v2.1 - "Cobra tranquilo, nosotros te avisamos."
+=========================================================
+
+Cambios aplicados con tu nueva identidad de marca:
+- Nombre oficial: Chécalo
+- Paleta oficial 60-30-10:
+  * Celeste Eléctrico (#00CDFF) - Botones principales, visto, acentos y bordes
+  * Azul Pizarra Oscuro (#1E293B) - Cabecera, ícono, QR fullscreen y textos
+  * Ámbar Dorado (#F59E0B) - Punto de alerta, estados y badges
+  * Fondos claros (#F4F6F8 / #FFFFFF)
+- Logo oficial e isotipo integrados en:
+  * Ícono adaptativo Android (con zona segura correcta) + iconos pre-Oreo
+  * Ícono blanco monocromático en la barra de notificaciones
+  * Pantalla de inicio (splash), cabecera global, pantalla de confirmación,
+    pantalla completa de Mi QR, tarjetas de historial y tarjeta de marca en Ajustes
+- Barra inferior Material 3 con indicador celeste y estados activo/inactivo.
+- Frase de voz predefinida extra "Chécalo".
+- Compatibilidad total con versiones anteriores:
+  * Mantiene el ID interno com.yapevoz.negocios (versionCode 3 / v2.1.0) para
+    instalar encima sin perder tu código, PIN, QR ni historial SQLite.
+  * Acepta enlaces de vinculación checalo://pair y yapevoz://pair.
+  * Acepta mensajes JSON firmados tanto de Chécalo como de la versión anterior.
+- Correcciones de compilación críticas aplicadas (strings Kotlin y llamadas Prefs).
+
+Tipografías Nunito e Inter (opcional):
+- La app ya incluye la palabra "Chécalo" en su tipografía exacta mediante imagen
+  y usa estilos tipográficos nativos con números tabulares para evitar fallos de
+  compilación si no tienes archivos .ttf locales. Si más adelante deseas incrustar
+  las fuentes TTF exactas, agrega nunito_bold.ttf, nunito_extrabold.ttf,
+  inter_regular.ttf, inter_medium.ttf e inter_semibold.ttf en app/src/main/res/font/.
+
+Cómo actualizar en GitHub (compila tu APK en ~2 minutos):
+1. Descomprime Checalo_v2.1_Android_APK.zip.
+2. En tu repositorio de GitHub (yapevoz-negocios), entra a "Add file > Upload files".
+3. Arrastra TODO el contenido suelto (app, gradle, build.gradle.kts,
+   settings.gradle.kts, gradle.properties y LEEME_CHECALO_V2_1.txt).
+   (No hace falta modificar .github/workflows/build-apk.yml si ya te funciona).
+4. Pulsa "Commit changes", ve a Actions y descarga el nuevo app-debug.apk.
+5. Instálalo encima de la versión anterior en ambos celulares.
